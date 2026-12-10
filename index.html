@@ -23,6 +23,6 @@
   var PORTAL = "https://script.google.com/macros/s/AKfycbwK85-8bOA9_0WiiiVrj9SJxnI8FZUE26RO0dPZyqrvf02oLG7NzSYlx4bgWtuNBTDBjg/exec";
   var f = document.getElementById("portal"), admin = /[?&]admin=1(&|$)/.test(location.search);
   f.onload = function () { var w = document.getElementById("wait"); if (w) w.remove(); };
-  f.src = PORTAL + (admin ? "?admin=1" : "");
+  f.src = PORTAL + "?from=portal" + (admin ? "&admin=1" : "");   // from=portal: the official page (old links show "moved")
 </script>
 </body></html>
