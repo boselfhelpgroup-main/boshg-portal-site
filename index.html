@@ -23,6 +23,14 @@
   var PORTAL = "https://script.google.com/macros/s/AKfycbwK85-8bOA9_0WiiiVrj9SJxnI8FZUE26RO0dPZyqrvf02oLG7NzSYlx4bgWtuNBTDBjg/exec";
   var f = document.getElementById("portal"), admin = /[?&]admin=1(&|$)/.test(location.search);
   f.onload = function () { var w = document.getElementById("wait"); if (w) w.remove(); };
-  f.src = PORTAL + "?from=portal" + (admin ? "&admin=1" : "");   // from=portal: the official page (old links show "moved")
+  function openPortal(fresh) { f.src = PORTAL + "?from=portal" + (admin ? "&admin=1" : "") + (fresh ? "&v=" + Date.now() : ""); }
+  openPortal(false);   // from=portal: the official page (old links show "404 Not Found")
+  // After a deployment the portal asks for a reload (src/LoginPage.html pvReload): open it again with a fresh
+  // address so the browser cannot reuse an old copy. Only the portal itself (Google's frames) may ask.
+  window.addEventListener("message", function (e) {
+    if (!e.data || e.data.boshg !== "reload") return;
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
+    openPortal(true);
+  });
 </script>
 </body></html>
